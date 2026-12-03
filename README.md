@@ -2,7 +2,7 @@
 
 Code for ringdown analyses that estimate the sky location of the source together with all other parameters, directly
 from the ringdown signal, instead of fixing it to point estimates from inspiral–merger–ringdown (IMR) analyses.
-See *Impact of sky localization uncertainty on ringdown inference* (K. Dey, E. Barausse, M. Crisostomi, R. Trotta)
+See [*Impact of sky localization uncertainty on ringdown inference*](https://arxiv.org/abs/2605.18595)
 for details.
 
 Three approaches are implemented:
@@ -15,21 +15,9 @@ Three approaches are implemented:
 
 This `dev` branch holds the code of the revised version of the paper. It uses a noise covariance from the
 time-domain autocorrelation of off-source data, applies no high-pass filter, and gives Informed-sky equal-weight IMR
-sky samples. The `main` branch keeps the version of the first submission.
+sky samples.
 
-## Contents
-- `src/analysis.py`: 
-  - GWOSC strain, conditioning and analysis windows, for H1-L1 or H1-L1-V1;
-  - noise covariance;
-  - Full-sky, Fixed-sky and Informed-sky likelihoods and their prior boxes, in equatorial or detector-frame sky
-    coordinates;
-  - nested sampling;
-  - the noiseless ringdown-only injections of the appendix, with their optimal SNRs.
-- `src/waveform.py`: quasinormal-mode templates for any set of (l, m, n) modes, antenna patterns, inter-detector
-  delays, two- and three-detector likelihoods, injection templates, and detector-frame sky coordinates.
-- `src/other_utils.py`: data conditioning, time-domain autocorrelation and Cholesky factor, optimal SNR.
-- `src/swsh.py`: spin-weighted spherical harmonics. `src/strain_cache.py`: GWOSC download with a local cache.
-- `src/plot_utils.py`: the paper's plots.
+## Contents 
 - `examples/plots.ipynb`: reproduces the figures of the paper, and the Bayes factors and posterior-volume ratios it
   quotes, from the data on Zenodo.
 - `examples/analysis.ipynb`: how to run Full-sky, Fixed-sky and Informed-sky analyses, with Virgo, at later start
@@ -49,7 +37,6 @@ Use a fresh Python 3.12 environment. The plots render text with LaTeX, so a LaTe
 
 ## Reproducing the figures of the paper
 1. Download `posterior_files.zip` from Zenodo, [10.5281/zenodo.20089761](https://doi.org/10.5281/zenodo.20089761).
-   Use version 3 or later; earlier versions hold the data of the first submission.
 2. Unzip it, and point `SKYRING_DATA` to the `posterior_files` folder, or edit `DATA` in the notebook.
 3. Run `examples/plots.ipynb`. The figures are written to `examples/plots/`.
 
